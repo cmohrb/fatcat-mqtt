@@ -1,0 +1,68 @@
+# --------------------------------------------------------------------------
+# Example configuration for the MQTT broker.
+# Supports MQTT v3.1, v3.1.1 and v5 simultaneously.
+# Copy to config.toml and adjust to your needs.
+# --------------------------------------------------------------------------
+
+# ---------------- Listeners ----------------
+# Each entry creates one network listener. Mix plain TCP, TLS TCP and
+# Websocket listeners freely. Set [listeners.tls] to enable TLS for a listener.
+
+[[listeners]]
+id      = "tcp-plain"
+address = ":1883"
+# websocket = false (default)
+
+# Example: TLS-secured TCP listener on 8883.
+# [[listeners]]
+# id      = "tcp-tls"
+# address = ":8883"
+#   [listeners.tls]
+#   cert_file = "certs/server.crt"
+#   key_file  = "certs/server.key"
+#   # Enable mutual TLS by setting both:
+#   # client_ca_file       = "certs/ca.crt"
+#   # require_client_cert  = true
+
+# Example: Websocket listener (set websocket = true).
+# [[listeners]]
+# id        = "ws-plain"
+# address   = ":8083"
+# websocket = true
+
+# ---------------- Authentication ----------------
+# mode = "anonymous" → accept every connection (no credentials checked).
+# mode = "password"  → require username/password from the [[auth.users]] list.
+
+[auth]
+mode = "anonymous"
+
+# Switch to "password" and add users:
+# [auth]
+# mode = "password"
+#
+# [[auth.users]]
+# username = "alice"
+# password = "s3cret"
+#
+# [[auth.users]]
+# username = "bob"
+# password = "hunter2"
+
+# Optional per-user ACL. Filter values:
+#   0 = deny, 1 = read-only (subscribe), 2 = write-only (publish), 3 = read+write
+# Without an [[auth.acl]] entry the user may access all topics.
+#
+# [[auth.acl]]
+# username = "alice"
+#   [auth.acl.filters]
+#   "sensors/#"      = 1
+#   "commands/alice" = 3
+
+# ---------------- Server options (optional) ----------------
+# All zero values fall back to mochi-mqtt defaults.
+
+[options]
+# minimum_protocol_version = 3   # 3 = allow v3.x and v5; 5 = require v5 only.
+# maximum_qos              = 2   # cap published QoS (0..2).
+# inline_client            = false
